@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Welcome Intro</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    font-family:'Poppins',sans-serif;
+}
+
+/* Background image */
+.bg{
+    position:fixed;
+    inset:0;
+    background:url("bg.jpg") center/cover no-repeat;
+    filter:brightness(0.85);
+}
+
+/* Water ripple layer */
+.bg::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:inherit;
+    filter:blur(2px);
+    animation:water 8s ease-in-out infinite;
+    opacity:0.9;
+}
+
+@keyframes water{
+    0%{transform:scale(1) translate(0,0);}
+    50%{transform:scale(1.03) translate(-6px,6px);}
+    100%{transform:scale(1) translate(0,0);}
+}
+
+/* Glass box */
+.container{
+    position:relative;
+    z-index:2;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:15px;
+}
+
+.box{
+    width:100%;
+    max-width:420px;
+    padding:25px;
+    text-align:center;
+    color:#fff;
+    backdrop-filter:blur(12px);
+    background:rgba(255,255,255,0.15);
+    border-radius:20px;
+    animation:zoomIn 1.4s ease;
+}
+
+.top{
+    font-size:20px;
+    margin-bottom:15px;
+    animation:slideDown 1.5s ease;
+}
+
+h1{
+    font-size:30px;
+    line-height:1.4;
+    margin-bottom:25px;
+    animation:zoomText 2s ease;
+}
+
+button{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:30px;
+    font-size:18px;
+    font-weight:600;
+    background:#fff;
+    color:#ff2f88;
+    box-shadow:0 8px 20px rgba(0,0,0,0.3);
+}
+
+.message{
+    display:none;
+    margin-top:20px;
+    font-size:17px;
+    line-height:1.6;
+    animation:fadeIn 1.2s ease;
+}
+
+.credit{
+    margin-top:15px;
+    font-size:14px;
+    opacity:0.9;
+}
+
+/* Animations */
+@keyframes zoomIn{
+    from{opacity:0;transform:scale(0.8);}
+    to{opacity:1;transform:scale(1);}
+}
+@keyframes slideDown{
+    from{opacity:0;transform:translateY(-30px);}
+    to{opacity:1;transform:translateY(0);}
+}
+@keyframes zoomText{
+    from{opacity:0;transform:scale(0.7);}
+    to{opacity:1;transform:scale(1);}
+}
+@keyframes fadeIn{
+    from{opacity:0;}
+    to{opacity:1;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+
+<div class="container">
+    <div class="box">
+        <div class="top">Kya aap ready ho kal ke liye?</div>
+
+        <h1>
+            Welcome <br>
+            sabhi bhayoo ko mere
+        </h1>
+
+        <button onclick="showMsg()">YES</button>
+
+        <div class="message" id="msg">
+            Bhayoo kal hamara video aane wala hai <br>
+            usko sabhi dekho, like kro, share kro 🙏
+            <div class="credit">
+                from Naresh <br>
+                Admin of Baalester Group
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function showMsg(){
+    document.getElementById("msg").style.display="block";
+}
+</script>
+
+</body>
+</html>
